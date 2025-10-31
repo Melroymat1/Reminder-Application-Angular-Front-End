@@ -2,26 +2,28 @@
   max-width: 1000px;
   background: #f9f9f9;
   border-radius: 8px;
-  box-shadow: 0 2px 14px rgba(0,0,0,0.16);
+  box-shadow: 0 2px 14px rgba(72, 61, 61, 0.16);
   padding: 2rem;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: large;
 }
 .list-group-item {
   font-size: 1.1rem;
-  background: #fff;
+  background: #6c4848;
   margin-bottom: 8px;
   border-radius: 5px;
 }
 .priority-high {
-  background-color: rgba(255, 0, 0, 0.20);
+  background-color: rgba(255, 0, 0, 0.829);
 }
 .priority-medium {
-  background-color: rgba(255, 165, 0, 0.18);
+  background-color: rgba(251, 164, 4, 0.403);
 }
 .priority-low {
-  background-color: rgba(0, 200, 83, 0.17);
+  background-color: rgba(0, 200, 83, 0.445);
 }
 .priority-overdue {
-  background-color: rgba(136, 0, 255, 0.18);
+  background-color: rgba(113, 6, 206, 0.404);
 }
 .priority-badge {
   background: transparent !important;
@@ -29,11 +31,22 @@
   font-size: 0.9rem;
   color: black;
   padding: 0.2em 0.5em;
+
   border-radius: 0.35rem;
+  border: 2px solid black;
 }
 .btn-sm {
   min-width: 60px;
 }
 form .row > div {
   margin-bottom: 0;
+}
+
+.date {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: black;
+  padding: 0.2em 0.5em;
+  border-radius: 0.35rem;
+  border: 2px solid black;
 }
