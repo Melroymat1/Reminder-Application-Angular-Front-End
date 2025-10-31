@@ -1,0 +1,77 @@
+<div class="container mt-4">
+  <h2 class="mb-4 text-center">Reminder App</h2>
+  <input
+    type="text"
+    class="form-control mb-3"
+    placeholder="Search reminders..."
+    [(ngModel)]="searchText"
+  />
+  <form (submit)="addReminder()" class="mb-4" autocomplete="off">
+    <div class="row g-2">
+      <div class="col-md-6">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Enter your reminder"
+          [(ngModel)]="newReminder"
+          name="newReminder"
+          required
+        />
+      </div>
+      <div class="col-md-4">
+        <input
+          type="date"
+          class="form-control"
+          [(ngModel)]="newDue"
+          name="newDue"
+          required
+          [min]="todayString"
+        />
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-primary w-100" type="submit">Add</button>
+      </div>
+    </div>
+  </form>
+  <ul class="list-group">
+    <li
+      *ngFor="let reminder of filteredReminders; index as i"
+      class="list-group-item mb-2 shadow-sm"
+      [ngClass]="{
+        'priority-high': reminder.priority === 'High',
+        'priority-medium': reminder.priority === 'Medium',
+        'priority-low': reminder.priority === 'Low',
+        'priority-overdue': reminder.priority === 'Overdue'
+      }"
+    >
+      <div *ngIf="editIndex !== i" class="d-flex justify-content-between align-items-center w-100">
+        <div>
+          <span>{{ reminder.text }}</span>
+          <span class="badge bg-info ms-2">{{ formatDate(reminder.due) }}</span>
+          <span class="badge priority-badge ms-2">{{ reminder.priority }}</span>
+        </div>
+        <div>
+          <button (click)="markComplete(i)" class="btn btn-success btn-sm me-2">Complete</button>
+          <button (click)="deleteReminder(i)" class="btn btn-danger btn-sm me-2">Delete</button>
+          <button (click)="startEdit(i)" class="btn btn-dark btn-sm">Edit</button>
+        </div>
+      </div>
+      <div *ngIf="editIndex === i" class="d-flex w-100">
+        <input [(ngModel)]="editReminder" class="form-control me-2" required />
+        <input
+          type="date"
+          [(ngModel)]="editDue"
+          class="form-control me-2"
+          required
+          [min]="todayString"
+        />
+        <button (click)="confirmEdit()" class="btn btn-success btn-sm me-2">
+          Save
+        </button>
+        <button (click)="cancelEdit()" class="btn btn-secondary btn-sm">
+          Cancel
+        </button>
+      </div>
+    </li>
+  </ul>
+</div>

@@ -1,0 +1,39 @@
+.container {
+  max-width: 1000px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 2px 14px rgba(0,0,0,0.16);
+  padding: 2rem;
+}
+.list-group-item {
+  font-size: 1.1rem;
+  background: #fff;
+  margin-bottom: 8px;
+  border-radius: 5px;
+}
+.priority-high {
+  background-color: rgba(255, 0, 0, 0.20);
+}
+.priority-medium {
+  background-color: rgba(255, 165, 0, 0.18);
+}
+.priority-low {
+  background-color: rgba(0, 200, 83, 0.17);
+}
+.priority-overdue {
+  background-color: rgba(136, 0, 255, 0.18);
+}
+.priority-badge {
+  background: transparent !important;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: black;
+  padding: 0.2em 0.5em;
+  border-radius: 0.35rem;
+}
+.btn-sm {
+  min-width: 60px;
+}
+form .row > div {
+  margin-bottom: 0;
+}
